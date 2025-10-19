@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Check Freighter Extension</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        .status { padding: 10px; margin: 10px 0; border-radius: 5px; }
+        .success { background-color: #d4edda; color: #155724; border: 1px solid #c3e6cb; }
+        .error { background-color: #f8d7da; color: #721c24; border: 1px solid #f5c6cb; }
+        .info { background-color: #d1ecf1; color: #0c5460; border: 1px solid #bee5eb; }
+        button { padding: 10px 20px; margin: 5px; background-color: #007bff; color: white; border: none; border-radius: 3px; cursor: pointer; }
+        button:hover { background-color: #0056b3; }
+        .code { background-color: #f8f9fa; padding: 10px; border-radius: 3px; font-family: monospace; margin: 10px 0; }
+    </style>
+</head>
+<body>
+    <h1>🔍 Freighter Extension Checker</h1>
+    
+    <div id="status" class="status info">Checking extension...</div>
+    
+    <button onclick="checkExtension()">🔄 Check Again</button>
+    <button onclick="openFreighter()">🌐 Open Freighter Website</button>
+    
+    <div id="details"></div>
+    
+    <h3>📋 Instructions:</h3>
+    <ol>
+        <li>If extension is <strong>NOT FOUND</strong>: Install Freighter from <a href="https://www.freighter.app/" target="_blank">https://www.freighter.app/</a></li>
+        <li>If extension is <strong>FOUND</strong>: Go back to the main app and click "Connect Wallet"</li>
+        <li>If extension is <strong>FOUND but not working</strong>: Try refreshing the page or restarting your browser</li>
+    </ol>
+
+    <script>
+        function checkExtension() {
+            const statusDiv = document.getElementById('status');
+            const detailsDiv = document.getElementById('details');
+            
+            let html = '<h3>🔍 Extension Details:</h3>';
+            
+            // Check window.freighter
+            if (typeof window !== 'undefined' && window.freighter) {
+                statusDiv.className = 'status success';
+                statusDiv.innerHTML = '✅ Freighter extension FOUND! You can now use the main app.';
+                
+                html += '<div class="code">';
+                html += '<strong>window.freighter:</strong> Found<br>';
+                html += '<strong>Available functions:</strong> ' + Object.keys(window.freighter).join(', ') + '<br>';
+                
+                // Test functions
+                if (window.freighter.isConnected) {
+                    html += '<strong>isConnected:</strong> ' + typeof window.freighter.isConnected + '<br>';
+                }
+                if (window.freighter.getPublicKey) {
+                    html += '<strong>getPublicKey:</strong> ' + typeof window.freighter.getPublicKey + '<br>';
+                }
+                if (window.freighter.requestAccess) {
+                    html += '<strong>requestAccess:</strong> ' + typeof window.freighter.requestAccess + '<br>';
+                }
+                html += '</div>';
+                
+            } else if (typeof window !== 'undefined' && window.stellar && window.stellar.freighter) {
+                statusDiv.className = 'status success';
+                statusDiv.innerHTML = '✅ Freighter extension FOUND (via window.stellar.freighter)! You can now use the main app.';
+                
+                html += '<div class="code">';
+                html += '<strong>window.stellar.freighter:</strong> Found<br>';
+                html += '<strong>Available functions:</strong> ' + Object.keys(window.stellar.freighter).join(', ') + '<br>';
+                html += '</div>';
+                
+            } else {
+                statusDiv.className = 'status error';
+                statusDiv.innerHTML = '❌ Freighter extension NOT FOUND. Please install it first.';
+                
+                html += '<div class="code">';
+                html += '<strong>window.freighter:</strong> Not found<br>';
+                html += '<strong>window.stellar.freighter:</strong> Not found<br>';
+                html += '<strong>Status:</strong> Extension not installed or not enabled<br>';
+                html += '</div>';
+                
+                html += '<div class="status error">';
+                html += '<strong>Next steps:</strong><br>';
+                html += '1. Go to <a href="https://www.freighter.app/" target="_blank">https://www.freighter.app/</a><br>';
+                html += '2. Download and install the extension for your browser<br>';
+                html += '3. Enable the extension in your browser<br>';
+                html += '4. Refresh this page and check again<br>';
+                html += '</div>';
+            }
+            
+            detailsDiv.innerHTML = html;
+        }
+        
+        function openFreighter() {
+            window.open('https://www.freighter.app/', '_blank');
+        }
+        
+        // Check on page load
+        window.addEventListener('load', checkExtension);
+    </script>
+</body>
+</html>

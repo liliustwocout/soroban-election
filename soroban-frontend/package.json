@@ -1,0 +1,22 @@
+{
+  "name": "soroban-frontend",
+  "type": "module",
+  "version": "0.0.1",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "astro": "astro"
+  },
+  "dependencies": {
+    "@astrojs/svelte": "^7.2.0",
+    "@stellar/freighter-api": "^5.0.0",
+    "@stellar/stellar-sdk": "^14.2.0",
+    "astro": "^5.14.6",
+    "buffer": "^6.0.3",
+    "svelte": "^5.41.0"
+  },
+  "devDependencies": {
+    "election": "file:../contracts/election/packages/election"
+  }
+}

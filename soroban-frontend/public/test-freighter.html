@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Freighter API</title>
+</head>
+<body>
+    <h1>Test Freighter API</h1>
+    <div id="status">Loading...</div>
+    <button id="testBtn" disabled>Test Freighter</button>
+    <div id="results"></div>
+
+    <script type="module">
+        let isConnected, requestAccess, getPublicKey, signTransaction;
+        
+        async function loadFreighterAPI() {
+            try {
+                const pkg = await import('@stellar/freighter-api');
+                console.log('Freighter package:', pkg);
+                
+                isConnected = pkg.default.isConnected || pkg.isConnected;
+                requestAccess = pkg.default.requestAccess || pkg.requestAccess;
+                getPublicKey = pkg.default.getPublicKey || pkg.getPublicKey;
+                signTransaction = pkg.default.signTransaction || pkg.signTransaction;
+                
+                console.log('Functions loaded:', {
+                    isConnected: typeof isConnected,
+                    requestAccess: typeof requestAccess,
+                    getPublicKey: typeof getPublicKey,
+                    signTransaction: typeof signTransaction
+                });
+                
+                document.getElementById('status').innerHTML = 'Freighter API loaded successfully!';
+                document.getElementById('testBtn').disabled = false;
+            } catch (error) {
+                console.error('Failed to load Freighter API:', error);
+                document.getElementById('status').innerHTML = 'Failed to load Freighter API: ' + error.message;
+            }
+        }
+        
+        async function testFreighter() {
+            try {
+                document.getElementById('results').innerHTML = 'Testing...';
+                
+                // Test isConnected
+                const connected = await isConnected();
+                console.log('isConnected result:', connected);
+                
+                // Test requestAccess
+                const access = await requestAccess();
+                console.log('requestAccess result:', access);
+                
+                // Test getPublicKey
+                const keyResult = await getPublicKey();
+                console.log('getPublicKey result:', keyResult);
+                
+                document.getElementById('results').innerHTML = `
+                    <h3>Test Results:</h3>
+                    <p>isConnected: ${connected}</p>
+                    <p>requestAccess: ${JSON.stringify(access)}</p>
+                    <p>getPublicKey: ${JSON.stringify(keyResult)}</p>
+                `;
+            } catch (error) {
+                console.error('Test failed:', error);
+                document.getElementById('results').innerHTML = 'Test failed: ' + error.message;
+            }
+        }
+        
+        // Load API on page load
+        loadFreighterAPI();
+        
+        // Add event listener
+        document.getElementById('testBtn').addEventListener('click', testFreighter);
+    </script>
+</body>
+</html>
