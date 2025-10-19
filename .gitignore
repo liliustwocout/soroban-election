@@ -1,20 +1,6 @@
-# nội dung gợi ý cho .gitignore
-@"
-# Rust / Cargo
-/target
-**/target
+# Rust's output directory
+target
 
-# Node
-node_modules
-packages/*/node_modules
-
-# env / keys
-.env
-*.pem
-*.key
-*.secret
-
-# ide
-.vscode
-.DS_Store
-"@ > .gitignore
+# Local settings
+.soroban
+.stellar
