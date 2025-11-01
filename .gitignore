@@ -1,6 +1,18 @@
-# Rust's output directory
-target
+# ...existing code...
+# Rust / Cargo
+/target
+**/target
 
-# Local settings
-.soroban
-.stellar
+# Node
+node_modules
+packages/*/node_modules
+
+# env / keys
+.env
+*.pem
+*.key
+*.secret
+
+# ide
+.vscode
+.DS_Store
